@@ -1,0 +1,14 @@
+# docker-compose for local development. The runtime image already bundles
+# both the orchestrator and the Python tool servers (which are spawned as
+# subprocesses), so we only need one service for the canonical demo.
+services:
+  agentlab:
+    build: .
+    image: agentlab:local
+    command: ["--config", "/home/agent/tasks/agentlab.yaml"]
+    environment:
+      AGENTLAB_HTTP_FIXTURES: /home/agent/tasks/http_fixtures.json
+    # No volumes by default; mount your own tasks dir if you want to iterate
+    # on plans without rebuilding the image:
+    # volumes:
+    #   - ./tasks:/home/agent/tasks
