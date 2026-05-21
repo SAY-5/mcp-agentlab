@@ -1,0 +1,31 @@
+# Default top-level config. Lists every tool's argv and points at the
+# canonical demo plan. Adjust paths if your venv lives elsewhere.
+tools:
+  - name: file_read
+    cmd: ["python3", "-m", "agentlab_tools.file_read.server"]
+  - name: file_write
+    cmd: ["python3", "-m", "agentlab_tools.file_write.server"]
+  - name: http_get
+    cmd: ["python3", "-m", "agentlab_tools.http_get.server"]
+    env: ["AGENTLAB_HTTP_FIXTURES=tasks/http_fixtures.json"]
+  - name: calculate
+    cmd: ["python3", "-m", "agentlab_tools.calculate.server"]
+  - name: query_db
+    cmd: ["python3", "-m", "agentlab_tools.query_db.server"]
+  - name: summarize
+    cmd: ["python3", "-m", "agentlab_tools.summarize.server"]
+  - name: extract_json
+    cmd: ["python3", "-m", "agentlab_tools.extract_json.server"]
+  - name: finish
+    cmd: ["python3", "-m", "agentlab_tools.finish.server"]
+
+task: tasks/multi_step_demo.yaml
+
+orchestrator:
+  max_steps: 16
+  step_timeout: 10s
+  retry:
+    max_attempts: 3
+    base_delay: 100ms
+    multiplier: 4
+  finish_tool: finish

@@ -1,0 +1,60 @@
+# Canonical 8-tool demo plan.
+#
+# Touches every tool exactly once in this order:
+#   1. file_write    write a small seed document
+#   2. file_read     read it back
+#   3. calculate     compute a number (population of Tokyo / 1_000_000)
+#   4. query_db      look up Tokyo's row from the bundled SQLite
+#   5. http_get      GET a URL served from the local fixture
+#   6. extract_json  pull and validate the JSON body returned above
+#   7. summarize     summarise the file content from step 2
+#   8. finish        emit a final answer string
+#
+# Note: the scripted plan is deliberately fixed; the FakeProvider does not
+# react to results. The agentic-runner companion repo studies provider-driven
+# replan; this one studies the orchestrator/protocol/validation/retry layer.
+name: multi_step_demo
+steps:
+  - tool: file_write
+    arguments:
+      path: /tmp/agentlab-demo.txt
+      content: "Tokyo is the capital of Japan. It is one of the most populous metropolitan areas in the world. The city is famous for its food and transit."
+      create_parents: true
+
+  - tool: file_read
+    arguments:
+      path: /tmp/agentlab-demo.txt
+
+  - tool: calculate
+    arguments:
+      expression: "13960000 / 1000000"
+
+  - tool: query_db
+    arguments:
+      sql: "SELECT name, population, country FROM cities WHERE name = :city"
+      params:
+        city: "Tokyo"
+
+  - tool: http_get
+    arguments:
+      url: "http://agentlab.local/tokyo.json"
+
+  - tool: extract_json
+    arguments:
+      text: '{"city":"Tokyo","population":13960000,"country":"JP"}'
+      schema:
+        type: object
+        required: [city, population, country]
+        properties:
+          city: {type: string}
+          population: {type: integer}
+          country: {type: string}
+
+  - tool: summarize
+    arguments:
+      text: "Tokyo is the capital of Japan. It is one of the most populous metropolitan areas in the world. The city is famous for its food and transit."
+      max_sentences: 2
+
+  - tool: finish
+    arguments:
+      answer: "Tokyo, capital of Japan, population ~13.96M"

@@ -1,0 +1,7 @@
+{
+  "http://agentlab.local/tokyo.json": {
+    "status": 200,
+    "headers": {"Content-Type": "application/json"},
+    "body": "{\"city\":\"Tokyo\",\"population\":13960000,\"country\":\"JP\"}"
+  }
+}
