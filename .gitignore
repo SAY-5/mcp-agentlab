@@ -1,0 +1,35 @@
+# Go
+bin/
+*.exe
+*.test
+*.out
+*.prof
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+
+# Local
+.DS_Store
+.env
+.env.local
+coverage.txt
+coverage.xml
+.coverage
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Runtime
+demo-output/
+trace.jsonl
