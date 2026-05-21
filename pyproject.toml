@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentlab-tools"
+version = "0.1.0"
+description = "Python tool servers for AgentLab (JSON-RPC over stdio, MCP-style)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sai Asish Y" }]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.5,<3",
+    "requests>=2.31,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    "black>=24",
+    "mypy>=1.10",
+    "responses>=0.25",
+    "types-requests",
+]
+
+[project.scripts]
+agentlab-file-read = "agentlab_tools.file_read.server:main"
+agentlab-file-write = "agentlab_tools.file_write.server:main"
+agentlab-http-get = "agentlab_tools.http_get.server:main"
+agentlab-calculate = "agentlab_tools.calculate.server:main"
+agentlab-query-db = "agentlab_tools.query_db.server:main"
+agentlab-summarize = "agentlab_tools.summarize.server:main"
+agentlab-extract-json = "agentlab_tools.extract_json.server:main"
+agentlab-finish = "agentlab_tools.finish.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agentlab_tools*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RET"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+show_error_codes = true
+files = ["agentlab_tools", "tests/py"]
+
+[[tool.mypy.overrides]]
+module = ["responses.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests/py"]
+addopts = "-ra --strict-markers"
