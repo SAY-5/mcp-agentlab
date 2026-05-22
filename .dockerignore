@@ -12,6 +12,3 @@ coverage.*
 *.swp
 .DS_Store
 docs
-README.md
-ARCHITECTURE.md
-LICENSE
